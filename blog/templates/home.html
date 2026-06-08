@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="row g-0 align-items-center">
+        <div class="col-12 col-lg-5 hero-left">
+            <span class="badge-soft">WELCOME TO BLOGVERSE</span>
+
+            <h1 class="mt-4">
+                Write. Share. Inspire.
+            </h1>
+
+            <p class="mt-3 text-muted">
+                Explore insightful articles on lifestyle, productivity, travel,
+                technology and more.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <a href="{% url 'blog_list' %}" class="btn btn-orange">
+                    Explore Articles
+                </a>
+
+                <a href="{% url 'about' %}" class="btn btn-soft">
+                    About Me
+                </a>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-7 position-relative">
+            <img class="hero-img"
+                 src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200"
+                 alt="BlogVerse">
+
+            <div class="quote-card">
+                <div class="cat-icon mb-3">⭐</div>
+                <h5 class="fw-bold">
+                    Believe you can and you're halfway there.
+                </h5>
+                <p class="text-muted mb-0">— Theodore Roosevelt</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<h3 class="section-title">Browse by Category</h3>
+
+<div class="row g-4">
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card">
+            <div class="cat-icon">🌿</div>
+            <b>Lifestyle</b>
+            <p class="text-muted mb-0">Articles</p>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card">
+            <div class="cat-icon">✈️</div>
+            <b>Travel</b>
+            <p class="text-muted mb-0">Articles</p>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card">
+            <div class="cat-icon">💼</div>
+            <b>Business</b>
+            <p class="text-muted mb-0">Articles</p>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card">
+            <div class="cat-icon">🖥️</div>
+            <b>Technology</b>
+            <p class="text-muted mb-0">Articles</p>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card">
+            <div class="cat-icon">❤️</div>
+            <b>Health</b>
+            <p class="text-muted mb-0">Articles</p>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card">
+            <div class="cat-icon">💡</div>
+            <b>Growth</b>
+            <p class="text-muted mb-0">Articles</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 g-4">
+    <div class="col-12 col-lg-8">
+
+        <div class="box">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold mb-0">Featured Articles</h4>
+                <a href="{% url 'blog_list' %}" class="text-danger text-decoration-none">
+                    View All →
+                </a>
+            </div>
+
+            {% for blog in blogs %}
+                {% if forloop.first %}
+                <div class="row align-items-center mb-4">
+                    <div class="col-12 col-md-6">
+                        {% if blog.image %}
+                            <img src="{{ blog.image.url }}" class="blog-img-big" alt="{{ blog.title }}">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=900"
+                                 class="blog-img-big"
+                                 alt="Blog">
+                        {% endif %}
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <span class="tag">{{ blog.category }}</span>
+
+                        <h3 class="fw-bold mt-3">
+                            {{ blog.title }}
+                        </h3>
+
+                        <p class="text-muted">
+                            {{ blog.content|truncatewords:35 }}
+                        </p>
+
+                        <small>By {{ blog.author.username }}</small>
+
+                        <br>
+
+                        <a href="{% url 'blog_detail' blog.id %}"
+                           class="text-danger text-decoration-none mt-2 d-inline-block">
+                            Read More →
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+            {% empty %}
+                <p>No blogs available. Login and add your first blog.</p>
+            {% endfor %}
+
+            <div class="row g-3">
+                {% for blog in blogs %}
+                <div class="col-12 col-md-4">
+                    <div class="blog-card">
+                        {% if blog.image %}
+                            <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
+                                 alt="Blog">
+                        {% endif %}
+
+                        <div class="p-3">
+                            <span class="tag">{{ blog.category }}</span>
+
+                            <h6 class="fw-bold mt-2">
+                                {{ blog.title }}
+                            </h6>
+
+                            <a href="{% url 'blog_detail' blog.id %}"
+                               class="text-danger text-decoration-none">
+                                Read More →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="box mt-4" style="background:#fff1ec;">
+            <div class="row align-items-center g-3">
+                <div class="col-12 col-md-7">
+                    <h5 class="fw-bold">Get the best stories straight to your inbox</h5>
+                    <p class="mb-0">Join readers and get weekly articles.</p>
+                </div>
+
+                <div class="col-12 col-md-5">
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <input class="form-control" placeholder="Enter your email">
+                        <button class="btn btn-orange">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-12 col-lg-4">
+
+        <div class="box text-center">
+            <h4 class="fw-bold text-start">About Me</h4>
+
+            <img src="/media/blog_images/yash.jpeg"
+                 class="rounded-circle shadow mt-3"
+                 width="150"
+                 height="150"
+                 style="object-fit:cover;border:4px solid #ff6542;"
+                 alt="Yash Yadav">
+
+            <h5 class="mt-3 fw-bold">Yash Yadav</h5>
+
+            <p class="text-muted">
+                MCA Student • Python Developer • Django Developer
+            </p>
+
+            <p>
+                Passionate about Web Development, Django, React.js and building
+                modern web applications.
+            </p>
+
+            <a href="{% url 'about' %}" class="btn btn-orange">
+                More About Me
+            </a>
+        </div>
+
+        <div class="box mt-4">
+            <h4 class="fw-bold">Popular Posts</h4>
+
+            {% for blog in blogs %}
+            <div class="d-flex mt-3 align-items-center">
+                {% if blog.image %}
+                    <img src="{{ blog.image.url }}"
+                         class="mini-img me-3"
+                         alt="{{ blog.title }}">
+                {% else %}
+                    <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=300"
+                         class="mini-img me-3"
+                         alt="Blog">
+                {% endif %}
+
+                <div>
+                    <b>{{ blog.title|truncatewords:8 }}</b><br>
+                    <small class="text-muted">{{ blog.created_at }}</small>
+                </div>
+            </div>
+            {% empty %}
+                <p class="text-muted">No popular posts yet.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

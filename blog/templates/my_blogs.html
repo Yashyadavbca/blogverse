@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3 class="section-title">My Blogs</h3>
+
+{% for blog in blogs %}
+<div class="box mb-3">
+    <div class="row align-items-center">
+        <div class="col-md-3">
+            {% if blog.image %}
+            <img src="{{ blog.image.url }}" class="w-100 rounded" style="height:150px;object-fit:cover;">
+            {% else %}
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=500" class="w-100 rounded" style="height:150px;object-fit:cover;">
+            {% endif %}
+        </div>
+
+        <div class="col-md-9">
+            <span class="tag">{{ blog.category }}</span>
+            <h4 class="fw-bold mt-2">{{ blog.title }}</h4>
+            <p class="text-muted">{{ blog.content|truncatewords:25 }}</p>
+
+            <a href="{% url 'blog_detail' blog.id %}" class="btn btn-orange btn-sm">View</a>
+            <a href="{% url 'edit_blog' blog.id %}" class="btn btn-warning btn-sm">Edit</a>
+            <a href="{% url 'delete_blog' blog.id %}" class="btn btn-danger btn-sm"
+               onclick="return confirm('Are you sure you want to delete this blog?')">Delete</a>
+        </div>
+    </div>
+</div>
+{% empty %}
+<p>You have not added any blog yet.</p>
+{% endfor %}
+{% endblock %}

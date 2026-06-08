@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="box mt-4">
+    <h2 class="fw-bold mb-4">Edit Blog</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <input type="text" name="title" class="form-control mb-3" value="{{ blog.title }}" required>
+        <input type="text" name="category" class="form-control mb-3" value="{{ blog.category }}" required>
+        <input type="file" name="image" class="form-control mb-3">
+
+        <textarea name="content" rows="8" class="form-control mb-3" required>{{ blog.content }}</textarea>
+
+        <button class="btn btn-orange">Update Blog</button>
+    </form>
+</div>
+{% endblock %}

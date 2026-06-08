@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3 class="section-title">Latest Articles</h3>
+
+<form method="GET" class="d-flex mb-4">
+    <input type="text" name="q" class="form-control me-2" placeholder="Search articles..." value="{{ query|default:'' }}">
+    <button class="btn btn-orange">Search</button>
+</form>
+
+<div class="row g-4">
+    {% for blog in blogs %}
+    <div class="col-md-4">
+        <div class="blog-card h-100">
+            {% if blog.image %}
+            <img src="{{ blog.image.url }}">
+            {% else %}
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800">
+            {% endif %}
+
+            <div class="p-3">
+                <span class="tag">{{ blog.category }}</span>
+                <h5 class="fw-bold mt-3">{{ blog.title }}</h5>
+                <p class="text-muted">{{ blog.content|truncatewords:20 }}</p>
+                <small>By {{ blog.author.username }}</small><br>
+                <a href="{% url 'blog_detail' blog.id %}" class="btn btn-orange btn-sm mt-3">Read More</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No blogs found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
